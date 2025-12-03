@@ -1,0 +1,128 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <title>Убеги от блока!</title> 
+  <style> 
+    body { 
+      margin: 0; 
+      background-color: #111; 
+      overflow: hidden; 
+    } 
+ 
+    #player, #enemy { 
+      width: 100px; 
+      height: 100px; 
+      position: absolute; 
+      top: 100px; 
+      left: 100px; 
+    } 
+ 
+    #player { 
+      background-color: #00aeff; 
+      border-radius: 10px; 
+    } 
+ 
+    #enemy { 
+      background-color: #ff0000; 
+      border-radius: 10px; 
+    } 
+ 
+    #gameOver { 
+      position: absolute; 
+      top: 40%; 
+      left: 35%; 
+      font-size: 40px; 
+      color: white; 
+      display: none; 
+      font-family: sans-serif; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <div id="player"></div> 
+  <div id="enemy"></div> 
+  <div id="gameOver">
+ 💀
+ GAME OVER 
+�
+�
+ </div> 
+ 
+  <script> 
+    // Начальные координаты игрока  
+    let playerX = 100; 
+    let playerY = 100; 
+ 
+    // Скорость движения 
+    const speed = 15; 
+ 
+    // Ссылка на элементы 
+    const player = document.getElementById('player'); 
+    const enemy = document.getElementById('enemy'); 
+    const gameOverText = document.getElementById('gameOver'); 
+ 
+    // Управление стрелками 
+    document.addEventListener('keydown', (event) => { 
+      if (event.key === 'ArrowUp') playerY -= speed; 
+      if (event.key === 'ArrowDown') playerY += speed; 
+      if (event.key === 'ArrowLeft') playerX -= speed; 
+      if (event.key === 'ArrowRight') playerX += speed; 
+ 
+      updatePlayerPosition(); 
+    }); 
+ 
+    // Функция для обновления позиции игрока 
+    function updatePlayerPosition() { 
+      player.style.left = playerX + 'px'; 
+      player.style.top = playerY + 'px'; 
+    } 
+
+    if (playerX < 380) {
+      playerX += speed;
+    }
+
+    if (playerY < 380) {
+      playerY += speed;
+    }
+ 
+    // Начальные координаты врага 
+    let enemyX = 400; 
+    let enemyY = 300; 
+ 
+    // Двигаем врага каждые 50 мс 
+    const gameLoop = setInterval(() => { 
+      // Враг двигается к игроку 
+      if (enemyX < playerX) enemyX += 4; 
+      if (enemyX > playerX) enemyX -= 4; 
+      if (enemyY < playerY) enemyY += 4; 
+      if (enemyY > playerY) enemyY -= 4; 
+ 
+      enemy.style.left = enemyX + 'px'; 
+      enemy.style.top = enemyY + 'px'; 
+ 
+      // Проверка столкновения 
+      if (isColliding(player, enemy)) { 
+        gameOverText.style.display = 'block'; 
+        clearInterval(gameLoop); // Останавливаем игру 
+      } 
+ 
+    }, 50); 
+ 
+    // Проверка столкновения (простая логика) 
+    function isColliding(a, b) { 
+      const aRect = a.getBoundingClientRect(); 
+      const bRect = b.getBoundingClientRect(); 
+ 
+      return !( 
+        aRect.top > bRect.bottom || 
+        aRect.bottom < bRect.top || 
+        aRect.left > bRect.right || 
+        aRect.right < bRect.left 
+      ); 
+    } 
+ 
+    updatePlayerPosition(); // показать игрока в начале 
+  </script> 
+</body> 
+</html>
